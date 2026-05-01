@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Customer_Plan_Task.Migrations
 {
     /// <inheritdoc />
-    public partial class Initial : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,7 +18,9 @@ namespace Customer_Plan_Task.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "TEXT", nullable: false),
-                    Name = table.Column<string>(type: "TEXT", nullable: false)
+                    Name = table.Column<string>(type: "TEXT", nullable: true),
+                    Email = table.Column<string>(type: "TEXT", nullable: true),
+                    MobileNumber = table.Column<string>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -30,7 +32,7 @@ namespace Customer_Plan_Task.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "TEXT", nullable: false),
-                    Name = table.Column<string>(type: "TEXT", nullable: false),
+                    Name = table.Column<string>(type: "TEXT", nullable: true),
                     Limit = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
@@ -45,13 +47,11 @@ namespace Customer_Plan_Task.Migrations
                     Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     CustomerId = table.Column<Guid>(type: "TEXT", nullable: false),
                     PlanId = table.Column<Guid>(type: "TEXT", nullable: false),
-                    TotalCount = table.Column<int>(type: "INTEGER", nullable: false),
                     UsedCount = table.Column<int>(type: "INTEGER", nullable: false),
                     GraceCount = table.Column<int>(type: "INTEGER", nullable: false),
                     GraceUsed = table.Column<int>(type: "INTEGER", nullable: false),
                     StartDate = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                    ExpirationDate = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                    Status = table.Column<int>(type: "INTEGER", nullable: false)
+                    ExpirationDate = table.Column<DateOnly>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -72,11 +72,12 @@ namespace Customer_Plan_Task.Migrations
 
             migrationBuilder.InsertData(
                 table: "Customers",
-                columns: new[] { "Id", "Name" },
+                columns: new[] { "Id", "Email", "MobileNumber", "Name" },
                 values: new object[,]
                 {
-                    { new Guid("b2b2b2b2-0000-0000-0000-000000000001"), "Ahmed" },
-                    { new Guid("b2b2b2b2-0000-0000-0000-000000000002"), "Adel" }
+                    { new Guid("b2b2b2b2-0000-0000-0000-000000000001"), "ahmed@example.com", "1234567890", "Ahmed" },
+                    { new Guid("b2b2b2b2-0000-0000-0000-000000000002"), "adel@example.com", "0987654321", "Adel" },
+                    { new Guid("b2b2b2b2-0000-0000-0000-000000000003"), "Samer@example.com", "0987654321", "Samer" }
                 });
 
             migrationBuilder.InsertData(
@@ -91,13 +92,19 @@ namespace Customer_Plan_Task.Migrations
 
             migrationBuilder.InsertData(
                 table: "CustomerPlans",
-                columns: new[] { "Id", "CustomerId", "ExpirationDate", "GraceCount", "GraceUsed", "PlanId", "StartDate", "Status", "TotalCount", "UsedCount" },
-                values: new object[] { new Guid("c3c3c3c3-0000-0000-0000-000000000001"), new Guid("b2b2b2b2-0000-0000-0000-000000000001"), new DateOnly(2026, 5, 1), 5, 0, new Guid("a1a1a1a1-0000-0000-0000-000000000001"), new DateOnly(2026, 4, 1), 0, 50, 0 });
+                columns: new[] { "Id", "CustomerId", "ExpirationDate", "GraceCount", "GraceUsed", "PlanId", "StartDate", "UsedCount" },
+                values: new object[,]
+                {
+                    { new Guid("c3c3c3c3-0000-0000-0000-000000000001"), new Guid("b2b2b2b2-0000-0000-0000-000000000001"), new DateOnly(2026, 4, 9), 10, 0, new Guid("a1a1a1a1-0000-0000-0000-000000000001"), new DateOnly(2026, 4, 1), 0 },
+                    { new Guid("c3c3c3c3-0000-0000-0000-000000000002"), new Guid("b2b2b2b2-0000-0000-0000-000000000002"), new DateOnly(2026, 5, 1), 50, 0, new Guid("a1a1a1a1-0000-0000-0000-000000000002"), new DateOnly(2026, 4, 1), 0 },
+                    { new Guid("c3c3c3c3-0000-0000-0000-000000000003"), new Guid("b2b2b2b2-0000-0000-0000-000000000003"), new DateOnly(2026, 5, 1), 50, 0, new Guid("a1a1a1a1-0000-0000-0000-000000000003"), new DateOnly(2026, 4, 1), 0 }
+                });
 
             migrationBuilder.CreateIndex(
                 name: "IX_CustomerPlans_CustomerId",
                 table: "CustomerPlans",
-                column: "CustomerId");
+                column: "CustomerId",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_CustomerPlans_PlanId",

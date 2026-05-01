@@ -11,7 +11,7 @@ using usage_based_plans.Infrastructure.Presistence;
 namespace Customer_Plan_Task.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260430154919_InitialCreate")]
+    [Migration("20260501124348_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -27,15 +27,12 @@ namespace Customer_Plan_Task.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("MobileNumber")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -56,6 +53,13 @@ namespace Customer_Plan_Task.Migrations
                             Email = "adel@example.com",
                             MobileNumber = "0987654321",
                             Name = "Adel"
+                        },
+                        new
+                        {
+                            Id = new Guid("b2b2b2b2-0000-0000-0000-000000000003"),
+                            Email = "Samer@example.com",
+                            MobileNumber = "0987654321",
+                            Name = "Samer"
                         });
                 });
 
@@ -83,15 +87,13 @@ namespace Customer_Plan_Task.Migrations
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("TotalCount")
-                        .HasColumnType("INTEGER");
-
                     b.Property<int>("UsedCount")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CustomerId");
+                    b.HasIndex("CustomerId")
+                        .IsUnique();
 
                     b.HasIndex("PlanId");
 
@@ -102,12 +104,33 @@ namespace Customer_Plan_Task.Migrations
                         {
                             Id = new Guid("c3c3c3c3-0000-0000-0000-000000000001"),
                             CustomerId = new Guid("b2b2b2b2-0000-0000-0000-000000000001"),
-                            ExpirationDate = new DateOnly(2026, 5, 1),
-                            GraceCount = 5,
+                            ExpirationDate = new DateOnly(2026, 4, 9),
+                            GraceCount = 10,
                             GraceUsed = 0,
                             PlanId = new Guid("a1a1a1a1-0000-0000-0000-000000000001"),
                             StartDate = new DateOnly(2026, 4, 1),
-                            TotalCount = 50,
+                            UsedCount = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("c3c3c3c3-0000-0000-0000-000000000002"),
+                            CustomerId = new Guid("b2b2b2b2-0000-0000-0000-000000000002"),
+                            ExpirationDate = new DateOnly(2026, 5, 1),
+                            GraceCount = 50,
+                            GraceUsed = 0,
+                            PlanId = new Guid("a1a1a1a1-0000-0000-0000-000000000002"),
+                            StartDate = new DateOnly(2026, 4, 1),
+                            UsedCount = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("c3c3c3c3-0000-0000-0000-000000000003"),
+                            CustomerId = new Guid("b2b2b2b2-0000-0000-0000-000000000003"),
+                            ExpirationDate = new DateOnly(2026, 5, 1),
+                            GraceCount = 50,
+                            GraceUsed = 0,
+                            PlanId = new Guid("a1a1a1a1-0000-0000-0000-000000000003"),
+                            StartDate = new DateOnly(2026, 4, 1),
                             UsedCount = 0
                         });
                 });
@@ -122,7 +145,6 @@ namespace Customer_Plan_Task.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -153,8 +175,8 @@ namespace Customer_Plan_Task.Migrations
             modelBuilder.Entity("usage_based_plans.Domain.Entities.CustomerPlan", b =>
                 {
                     b.HasOne("usage_based_plans.Domain.Entities.Customer", "Customer")
-                        .WithMany()
-                        .HasForeignKey("CustomerId")
+                        .WithOne()
+                        .HasForeignKey("usage_based_plans.Domain.Entities.CustomerPlan", "CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
