@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Details</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <div class="container mt-4" style="max-width: 700px;">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4>Customer Details</h4>
+            <a href="/index.html" class="btn btn-outline-secondary btn-sm">← Back</a>
+        </div>
+
+        <div id="error" class="alert alert-danger d-none"></div>
+        <div id="loading" class="text-muted">Loading...</div>
+
+        <div id="detailCard" class="d-none">
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">Customer Info</div>
+                        <div class="card-body">
+                            <table class="table table-borderless mb-0">
+                                <tr>
+                                    <th>Name</th>
+                                    <td id="customerName"></td>
+                                </tr>
+                                <tr>
+                                    <th>Email</th>
+                                    <td id="email"></td>
+                                </tr>
+                                <tr>
+                                    <th>Mobile</th>
+                                    <td id="mobileNumber"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">Plan Info</div>
+                        <div class="card-body">
+                            <table class="table table-borderless mb-0">
+                                <tr>
+                                    <th>Plan</th>
+                                    <td id="planName"></td>
+                                </tr>
+                                <tr>
+                                    <th>Total</th>
+                                    <td id="totalCount"></td>
+                                </tr>
+                                <tr>
+                                    <th>Used</th>
+                                    <td id="usedCount"></td>
+                                </tr>
+                                <tr>
+                                    <th>Remaining</th>
+                                    <td id="remaining"></td>
+                                </tr>
+                                <tr>
+                                    <th>Grace</th>
+                                    <td id="graceCount"></td>
+                                </tr>
+                                <tr>
+                                    <th>Grace Used</th>
+                                    <td id="graceUsed"></td>
+                                </tr>
+                                <tr>
+                                    <th>Grace Remaining</th>
+                                    <td id="graceRemaining"></td>
+                                </tr>
+                                <tr>
+                                    <th>StartDate</th>
+                                    <td id="startDate"></td>
+                                </tr>
+                                <tr>
+                                    <th>ExpiryDate</th>
+                                    <td id="expirationDate"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">Report Usage</div>
+                <div class="card-body">
+
+                    <div id="usageResult" class="d-none mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Usage Count</label>
+                        <input id="usageCount" type="number" min="1"
+                               class="form-control" placeholder="Enter usage count" />
+                    </div>
+
+                    <button onclick="submitUsage()"
+                            class="btn btn-primary w-100">
+                        Submit Usage
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+ <script src="js/usageReport.js"></script>
+</body>
+</html>
